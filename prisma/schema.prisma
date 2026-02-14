@@ -1,0 +1,113 @@
+// Field Operations Tracker - Database Schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// ─── ENUMS (as strings for portability) ─────────────────
+
+// Role: ADMIN | MANAGER | FIELD_WORKER
+// ActivityType: DELIVERY | SALES_VISIT_IN | SALES_VISIT_OUT | TECHNICAL_CALL
+// DeviceStatus: PENDING | APPROVED | REVOKED
+
+// ─── MODELS ──────────────────────────────────────────────
+
+model Employee {
+  id          String    @id @default(cuid())
+  name        String
+  phoneNumber String    @unique
+  pinHash     String
+  role        String    @default("FIELD_WORKER")
+  isActive    Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  devices     Device[]
+  scans       Scan[]
+  auditLogs   AuditLog[]  @relation("AuditActor")
+
+  @@index([phoneNumber])
+}
+
+model Device {
+  id          String       @id @default(cuid())
+  phoneNumber String
+  deviceName  String?
+  userAgent   String?
+  status      String       @default("PENDING")
+  employeeId  String
+  employee    Employee     @relation(fields: [employeeId], references: [id])
+  approvedAt  DateTime?
+  approvedBy  String?
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  @@unique([phoneNumber, employeeId])
+  @@index([phoneNumber])
+  @@index([status])
+}
+
+model Customer {
+  id          String    @id @default(cuid())
+  name        String
+  email       String?
+  phone       String?
+  address     String?
+  qrCode      String    @unique @default(cuid())
+  notes       String?
+  isActive    Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  scans       Scan[]
+
+  @@index([qrCode])
+}
+
+model Scan {
+  id            String       @id @default(cuid())
+  activityType  String
+  timestamp     DateTime     @default(now())
+  latitude      Float?
+  longitude     Float?
+  notes         String?
+  photoUrl      String?
+
+  employeeId    String
+  employee      Employee     @relation(fields: [employeeId], references: [id])
+  customerId    String
+  customer      Customer     @relation(fields: [customerId], references: [id])
+
+  pairedScanId  String?      @unique
+  pairedScan    Scan?        @relation("ScanPair", fields: [pairedScanId], references: [id])
+  pairedWith    Scan?        @relation("ScanPair")
+
+  createdAt     DateTime     @default(now())
+
+  @@index([employeeId])
+  @@index([customerId])
+  @@index([timestamp])
+  @@index([activityType])
+  @@index([employeeId, timestamp])
+}
+
+model AuditLog {
+  id          String    @id @default(cuid())
+  action      String
+  entityType  String
+  entityId    String
+  details     String?
+  actorId     String
+  actor       Employee  @relation("AuditActor", fields: [actorId], references: [id])
+  timestamp   DateTime  @default(now())
+
+  @@index([entityType, entityId])
+  @@index([actorId])
+  @@index([timestamp])
+}

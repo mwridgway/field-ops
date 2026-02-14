@@ -1,0 +1,283 @@
+{
+  "uuid": "field-ops-mock",
+  "lastMigration": 32,
+  "name": "Field Ops Mock API",
+  "endpointPrefix": "api",
+  "latency": 0,
+  "port": 3001,
+  "hostname": "localhost",
+  "folders": [],
+  "routes": [
+    {
+      "uuid": "auth-signin",
+      "type": "http",
+      "documentation": "Mock authentication endpoint",
+      "method": "post",
+      "endpoint": "auth/signin",
+      "responses": [
+        {
+          "uuid": "auth-success",
+          "body": "{\n  \"success\": true,\n  \"user\": {\n    \"id\": \"test-user-1\",\n    \"phone\": \"+27123456789\",\n    \"firstName\": \"Test\",\n    \"lastName\": \"User\",\n    \"role\": \"FIELD_WORKER\"\n  }\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Success",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id"
+        }
+      ],
+      "enabled": true,
+      "responseMode": null
+    },
+    {
+      "uuid": "customers-list",
+      "type": "http",
+      "documentation": "Get customers list",
+      "method": "get",
+      "endpoint": "customers",
+      "responses": [
+        {
+          "uuid": "customers-success",
+          "body": "[\n  {\n    \"id\": \"customer-1\",\n    \"name\": \"Acme Corp\",\n    \"address\": \"123 Main St\",\n    \"qrCode\": \"QR001\",\n    \"_count\": {\n      \"scans\": 5\n    }\n  },\n  {\n    \"id\": \"customer-2\",\n    \"name\": \"Tech Solutions\",\n    \"address\": \"456 Oak Ave\",\n    \"qrCode\": \"QR002\",\n    \"_count\": {\n      \"scans\": 3\n    }\n  }\n]",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Success",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id"
+        }
+      ],
+      "enabled": true,
+      "responseMode": null
+    },
+    {
+      "uuid": "scans-create",
+      "type": "http",
+      "documentation": "Create a new scan",
+      "method": "post",
+      "endpoint": "scans",
+      "responses": [
+        {
+          "uuid": "scan-created",
+          "body": "{\n  \"id\": \"scan-{{faker 'string.uuid'}}\",\n  \"customerId\": \"{{body 'customerId'}}\",\n  \"employeeId\": \"test-user-1\",\n  \"type\": \"{{body 'type'}}\",\n  \"timestamp\": \"{{now}}\",\n  \"latitude\": {{body 'latitude'}},\n  \"longitude\": {{body 'longitude'}},\n  \"photoUrl\": \"{{body 'photoUrl'}}\"\n}",
+          "latency": 0,
+          "statusCode": 201,
+          "label": "Created",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id"
+        }
+      ],
+      "enabled": true,
+      "responseMode": null
+    },
+    {
+      "uuid": "scans-list",
+      "type": "http",
+      "documentation": "Get scans list",
+      "method": "get",
+      "endpoint": "scans",
+      "responses": [
+        {
+          "uuid": "scans-success",
+          "body": "[\n  {\n    \"id\": \"scan-1\",\n    \"customerId\": \"customer-1\",\n    \"employeeId\": \"test-user-1\",\n    \"type\": \"DELIVERY\",\n    \"timestamp\": \"2026-02-14T10:30:00Z\",\n    \"latitude\": -26.2041,\n    \"longitude\": 28.0473,\n    \"customer\": {\n      \"name\": \"Acme Corp\"\n    }\n  },\n  {\n    \"id\": \"scan-2\",\n    \"customerId\": \"customer-2\",\n    \"employeeId\": \"test-user-1\",\n    \"type\": \"SALES_VISIT_IN\",\n    \"timestamp\": \"2026-02-14T11:00:00Z\",\n    \"latitude\": -26.2041,\n    \"longitude\": 28.0473,\n    \"customer\": {\n      \"name\": \"Tech Solutions\"\n    }\n  }\n]",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Success",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id"
+        }
+      ],
+      "enabled": true,
+      "responseMode": null
+    },
+    {
+      "uuid": "employees-list",
+      "type": "http",
+      "documentation": "Get employees list",
+      "method": "get",
+      "endpoint": "employees",
+      "responses": [
+        {
+          "uuid": "employees-success",
+          "body": "[\n  {\n    \"id\": \"emp-1\",\n    \"phone\": \"+27123456789\",\n    \"firstName\": \"John\",\n    \"lastName\": \"Doe\",\n    \"role\": \"FIELD_WORKER\",\n    \"_count\": {\n      \"devices\": 1,\n      \"scans\": 5\n    }\n  },\n  {\n    \"id\": \"emp-2\",\n    \"phone\": \"+27987654321\",\n    \"firstName\": \"Jane\",\n    \"lastName\": \"Smith\",\n    \"role\": \"ADMIN\",\n    \"_count\": {\n      \"devices\": 2,\n      \"scans\": 0\n    }\n  }\n]",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Success",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id"
+        }
+      ],
+      "enabled": true,
+      "responseMode": null
+    },
+    {
+      "uuid": "devices-list",
+      "type": "http",
+      "documentation": "Get devices list",
+      "method": "get",
+      "endpoint": "devices",
+      "responses": [
+        {
+          "uuid": "devices-success",
+          "body": "[\n  {\n    \"id\": \"device-1\",\n    \"employeeId\": \"emp-1\",\n    \"fingerprint\": \"test-device-fingerprint\",\n    \"status\": \"APPROVED\",\n    \"employee\": {\n      \"firstName\": \"John\",\n      \"lastName\": \"Doe\",\n      \"phone\": \"+27123456789\"\n    }\n  }\n]",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Success",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id"
+        }
+      ],
+      "enabled": true,
+      "responseMode": null
+    }
+  ],
+  "rootChildren": [
+    {
+      "type": "route",
+      "uuid": "auth-signin"
+    },
+    {
+      "type": "route",
+      "uuid": "customers-list"
+    },
+    {
+      "type": "route",
+      "uuid": "scans-create"
+    },
+    {
+      "type": "route",
+      "uuid": "scans-list"
+    },
+    {
+      "type": "route",
+      "uuid": "employees-list"
+    },
+    {
+      "type": "route",
+      "uuid": "devices-list"
+    }
+  ],
+  "proxyMode": false,
+  "proxyHost": "",
+  "proxyRemovePrefix": false,
+  "tlsOptions": {
+    "enabled": false,
+    "type": "CERT",
+    "pfxPath": "",
+    "certPath": "",
+    "keyPath": "",
+    "caPath": "",
+    "passphrase": ""
+  },
+  "cors": true,
+  "headers": [
+    {
+      "key": "Access-Control-Allow-Origin",
+      "value": "*"
+    },
+    {
+      "key": "Access-Control-Allow-Methods",
+      "value": "GET,POST,PUT,PATCH,DELETE,HEAD,OPTIONS"
+    },
+    {
+      "key": "Access-Control-Allow-Headers",
+      "value": "Content-Type, Origin, Accept, Authorization, Content-Length, X-Requested-With"
+    }
+  ],
+  "proxyReqHeaders": [
+    {
+      "key": "",
+      "value": ""
+    }
+  ],
+  "proxyResHeaders": [
+    {
+      "key": "",
+      "value": ""
+    }
+  ],
+  "data": [],
+  "callbacks": []
+}

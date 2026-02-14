@@ -1,0 +1,14 @@
+# Playwright
+/test-results/
+/playwright-report/
+/playwright/.cache/
+
+# Screenshots
+*.png
+!*.spec.ts
+
+# Videos
+videos/
+
+# Traces
+traces/
